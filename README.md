@@ -194,7 +194,8 @@ while Adaptive is on.
 
 To take the widget off the panel while your AirPods are not connected, turn on
 "Hide when AirPods are not connected" in its settings. Panel edit mode still
-shows it, so you can reach the settings again.
+shows a panel widget, and System Tray settings > Entries still lists a tray
+entry, so you can reach the settings again.
 
 The installer links the `com.superwhisper.pods` widget. Restart
 `podsd.service` after you place it, so the daemon drops its own tray icon in

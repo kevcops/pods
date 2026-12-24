@@ -44,16 +44,6 @@ PlasmoidItem {
         return PlasmaCore.Types.ActiveStatus
     }
 
-    // Plasma assigns Plasmoid.status around the popup, which would end a plain binding.
-    Binding {
-        target: Plasmoid
-        property: "status"
-        value: root.panelStatus
-        when: !root.expanded
-        delayed: true
-        restoreMode: Binding.RestoreNone
-    }
-
     toolTipTextFormat: Text.PlainText
     toolTipMainText: daemonUp ? PodsModel.displayName(Model, status) : Model.DEFAULT_NAME
     toolTipSubText: PodsModel.toolTipSubText(errorText, subtitle, battery.text)
@@ -64,7 +54,17 @@ PlasmoidItem {
     compactRepresentation: CompactRepresentation { applet: root }
     fullRepresentation: FullRepresentation { applet: root }
 
-    onExpandedChanged: if (expanded) refresh()
+    Component.onCompleted: syncStatus()
+    onPanelStatusChanged: Qt.callLater(syncStatus)
+    onExpandedChanged: {
+        if (expanded) refresh()
+        else Qt.callLater(syncStatus)
+    }
+
+    // Plasma restores its own saved status as the popup closes, so this one is written after it.
+    function syncStatus() {
+        if (!root.expanded) Plasmoid.status = root.panelStatus
+    }
 
     function refresh() {
         runner.connectSource(PodsModel.STATUS_COMMAND)
