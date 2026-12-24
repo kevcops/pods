@@ -192,6 +192,10 @@ on a vertical panel it shows the icon only. A click opens the rest. Middle
 click cycles the listening mode. The scroll wheel steps Adaptive noise by 5%
 while Adaptive is on.
 
+To take the widget off the panel while your AirPods are not connected, turn on
+"Hide when AirPods are not connected" in its settings. Panel edit mode still
+shows it, so you can reach the settings again.
+
 The installer links the `com.superwhisper.pods` widget. Restart
 `podsd.service` after you place it, so the daemon drops its own tray icon in
 favour of the widget. With Home Manager, see

@@ -35,11 +35,23 @@ PlasmoidItem {
     readonly property int errorLifetimeMs: 5000
 
     Plasmoid.icon: PodsModel.iconName(Model, status)
-    Plasmoid.status: {
-        const name = PodsModel.plasmoidStatus(Model, daemonUp, status)
+    readonly property int panelStatus: {
+        const name = PodsModel.plasmoidStatus(Model, daemonUp, status,
+            Plasmoid.configuration.hideWhenDisconnected)
+        if (name === PodsModel.STATUS_HIDDEN) return PlasmaCore.Types.HiddenStatus
         if (name === PodsModel.STATUS_PASSIVE) return PlasmaCore.Types.PassiveStatus
         if (name === PodsModel.STATUS_ATTENTION) return PlasmaCore.Types.NeedsAttentionStatus
         return PlasmaCore.Types.ActiveStatus
+    }
+
+    // Plasma assigns Plasmoid.status around the popup, which would end a plain binding.
+    Binding {
+        target: Plasmoid
+        property: "status"
+        value: root.panelStatus
+        when: !root.expanded
+        delayed: true
+        restoreMode: Binding.RestoreNone
     }
 
     toolTipTextFormat: Text.PlainText
